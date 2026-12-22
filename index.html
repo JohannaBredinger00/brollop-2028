@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Ber sökmotorer att inte visa sidan i sökresultat -->
+  <meta name="robots" content="noindex">
+  <title data-en="Johanna &amp; Oscar's wedding">Johanna &amp; Oscars bröllop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    SÅ FUNGERAR SIDAN
+    Språk: svensk text står i elementet, engelsk text i data-en på samma element.
+           Ändrar du den ena, ändra den andra. Sätt inte data-en på element som har
+           andra taggar inuti, eftersom de då försvinner vid språkbyte.
+    Platshållare: text inom [hakparentes] och @example.com ska bytas ut.
+  -->
+
+  <!-- ===== MENY ===== -->
+  <header class="site-header">
+    <a href="#start" class="logo">J &amp; O</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu" data-en="Menu">Meny</button>
+    <nav id="menu" class="menu">
+      <ul>
+        <li><a href="#dagen" data-en="The day">Om dagen</a></li>
+        <li><a href="#hitta" data-en="Getting there">Hitta hit</a></li>
+        <li><a href="#kladkod" data-en="Dress code">Klädkod</a></li>
+        <li><a href="#bra-att-veta" data-en="Good to know">Bra att veta</a></li>
+        <li><a href="#toastmasters" data-en="Toastmasters">Toastmasters</a></li>
+        <li><a href="#bilder" data-en="Photos">Bilder</a></li>
+        <li><a href="#onskelista" data-en="Wish list">Önskelista</a></li>
+        <li><a href="#osa" data-en="RSVP">OSA</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="lang-toggle" id="langToggle" lang="en">In English</button>
+  </header>
+
+  <main>
+
+    <!-- ===== START ===== -->
+    <section id="start" class="hero">
+      <!-- Kalenderraden är dekoration, datumet står som text längre ner -->
+      <div class="calendar" aria-hidden="true">
+        <p class="month" data-en="May">Maj</p>
+        <div class="week">
+          <div><span data-en="Wed">Ons</span><b>10</b></div>
+          <div><span data-en="Thu">Tor</span><b>11</b></div>
+          <div><span data-en="Fri">Fre</span><b>12</b></div>
+          <div class="the-day">
+            <span data-en="Sat">Lör</span>
+            <svg viewBox="0 0 100 90" width="74" height="67" fill="none"><path d="M50 86C22 64 5 48 5 28C5 13 16 4 28 4C38 4 46 9 50 18C54 9 62 4 72 4C84 4 95 13 95 28C95 48 78 64 50 86Z"/></svg>
+            <b>13</b>
+          </div>
+          <div><span data-en="Sun">Sön</span><b>14</b></div>
+          <div><span data-en="Mon">Mån</span><b>15</b></div>
+          <div><span data-en="Tue">Tis</span><b>16</b></div>
+        </div>
+      </div>
+      <p class="script" data-en="we're getting married">vi gifter oss</p>
+      <h1>Johanna &amp; Oscar</h1>
+      <p class="date" data-en="Saturday 13 May 2028">Lördag 13 maj 2028</p>
+      <p data-en="Stallgården, Trelleborg">Stallgården, Trelleborg</p>
+      <a href="#osa" class="button" data-en="RSVP here">OSA här</a>
+    </section>
+
+    <!-- ===== OM DAGEN ===== -->
+    <section id="dagen">
+      <h2 data-en="The day">Om dagen</h2>
+      <p data-en="Here is everything you need to know about our wedding day. We can't wait to celebrate with you!">Här hittar du allt du behöver veta om vår bröllopsdag. Vi längtar efter att få fira med dig!</p>
+      <dl class="schedule">
+        <div>
+          <dt>15:30</dt>
+          <dd data-en="Arrival">Ankomst</dd>
+        </div>
+        <div>
+          <dt>16:00</dt>
+          <dd data-en="Ceremony">Vigsel</dd>
+        </div>
+        <div>
+          <dt>16:30</dt>
+          <dd data-en="Drinks reception">Mingel</dd>
+        </div>
+        <div>
+          <dt>17:30</dt>
+          <dd data-en="Dinner">Middag</dd>
+        </div>
+        <div>
+          <dt>20:30</dt>
+          <dd data-en="Party">Fest</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===== HITTA HIT ===== -->
+    <section id="hitta">
+      <h2 data-en="Getting there">Hitta hit</h2>
+      <p data-en="The ceremony and the party are held at the same place, so you only need to find your way once.">Vigseln och festen är på samma plats, så du behöver bara hitta hit en gång.</p>
+      <address data-en="Stallgården, Steglarps byaväg 43-5, 231 94 Trelleborg, Sweden">Stallgården, Steglarps byaväg 43-5, 231 94 Trelleborg</address>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Stallg%C3%A5rden%20Br%C3%B6llop%20Steglarps%20byav%C3%A4g%2043%20Trelleborg&amp;query_place_id=ChIJJajR6uN0U0YRxtt4wJxtcm0" target="_blank" rel="noopener" data-en="Open in Google Maps">Öppna i Google Maps</a></p>
+
+      <!-- Samma name på alla rutor gör att bara en kan vara öppen åt gången -->
+      <div class="accordion">
+        <details name="hitta-hit">
+          <summary data-en="By car">Med bil</summary>
+          <div class="accordion-body">
+            <p data-en="From Malmö, the drive takes about 30 minutes. Take the E6 south towards Trelleborg and leave at exit 6. Then follow Fuglievägen and Fuglie byaväg to Steglarp.">Från Malmö tar det cirka 30 minuter. Kör E6 söderut mot Trelleborg och ta avfart 6. Följ sedan Fuglievägen och Fuglie byaväg till Steglarp.</p>
+            <p data-en="From Trelleborg, it takes about 20 minutes via the E6.">Från Trelleborg tar det cirka 20 minuter via E6.</p>
+          </div>
+        </details>
+        <details name="hitta-hit">
+          <summary data-en="Parking">Parkering</summary>
+          <div class="accordion-body">
+            <p data-en="There is free parking right next to the venue.">Det finns gratis parkering precis intill gården.</p>
+            <figure class="venue-photo">
+              <div class="venue-frame">
+                <img src="images/stallgarden-overview.jpg" alt="Stallgården" loading="lazy">
+                <span class="parking-mark" aria-hidden="true">P</span>
+              </div>
+              <figcaption data-en="The car park is marked with a P, right by the road.">Parkeringen är markerad med ett P, precis vid vägen.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details name="hitta-hit">
+          <summary data-en="By public transport">Med kollektivtrafik</summary>
+          <div class="accordion-body">
+            <p data-en="The nearest station is Östra Grevie, on the train line between Malmö and Trelleborg. From there it is just over 4 km to the venue, about 7 minutes by car.">Närmaste station är Östra Grevie, på tåglinjen mellan Malmö och Trelleborg. Därifrån är det drygt 4 km till gården, cirka 7 minuter med bil.</p>
+            <p data-en="Please book a taxi in advance for the last stretch, and for your journey home.">Förboka taxi för den sista biten och för hemresan.</p>
+            <p><a href="https://www.skanetrafiken.se/" target="_blank" rel="noopener" data-en="Find train times at Skånetrafiken">Se tågtider hos Skånetrafiken</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== KLÄDKOD ===== -->
+    <section id="kladkod">
+      <h2 data-en="Dress code">Klädkod</h2>
+      <p data-en="Summer formal with touches of green, which is also the theme of our wedding. (If you don't own anything green, you are of course just as welcome!)">Sommarfint med inslag av gröna detaljer, som också är temat för bröllopet. (Äger du inget grönt är du givetvis välkommen ändå!)</p>
+    </section>
+
+    <!-- ===== BRA ATT VETA ===== -->
+    <section id="bra-att-veta">
+      <h2 data-en="Good to know">Bra att veta</h2>
+      <div class="grid">
+        <article>
+          <h3 data-en="Children">Barn</h3>
+          <p data-en="We love your little ones, but we have chosen to have a wedding without children. This applies to both the ceremony and the party. Thank you for understanding!">Vi tycker så mycket om era små, men har valt att ha ett bröllop utan barn. Det gäller både vigseln och festen. Tack för att ni förstår!</p>
+        </article>
+        <article>
+          <h3 data-en="Alcohol">Alkohol</h3>
+          <p data-en="We will be serving wine and beer. If you would like spirits, you are welcome to bring your own bottle, and our bartender will mix your drinks.">Vi bjuder på vin och öl. Vill du dricka starksprit får du gärna ta med en egen flaska, så blandar vår bartender drinkarna till dig.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== TOASTMASTERS ===== -->
+    <section id="toastmasters">
+      <h2 data-en="Our toastmasters">Våra toastmasters</h2>
+      <p data-en="David and Anthon will guide us through the evening. Would you like to give a speech? Send them an email.">David och Anthon guidar oss genom kvällen. Vill du hålla tal? Mejla dem.</p>
+      <div class="grid">
+        <article class="person">
+          <!-- Byt ut hela div:en mot: <img src="images/david.jpg" alt="David"> -->
+          <div class="photo-placeholder">david.jpg</div>
+          <h3>David</h3>
+          <!-- Byt adressen på båda ställena -->
+          <a href="mailto:david@example.com">david@example.com</a>
+        </article>
+        <article class="person">
+          <!-- Byt ut hela div:en mot: <img src="images/anthon.jpg" alt="Anthon"> -->
+          <div class="photo-placeholder">anthon.jpg</div>
+          <h3>Anthon</h3>
+          <a href="mailto:anthon@example.com">anthon@example.com</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== BILDKOLLAGE ===== -->
+    <section id="bilder">
+      <h2 data-en="The two of us">Vi två</h2>
+      <!-- Byt varje div mot: <img src="images/vi-1.jpg" alt="Beskriv bilden"> -->
+      <div class="collage">
+        <div class="photo-placeholder">vi-1.jpg</div>
+        <div class="photo-placeholder">vi-2.jpg</div>
+        <div class="photo-placeholder">vi-3.jpg</div>
+        <div class="photo-placeholder">vi-4.jpg</div>
+        <div class="photo-placeholder">vi-5.jpg</div>
+        <div class="photo-placeholder">vi-6.jpg</div>
+      </div>
+    </section>
+
+    <!-- ===== ÖNSKELISTA ===== -->
+    <section id="onskelista">
+      <h2 data-en="Wish list">Önskelista</h2>
+      <p data-en="Having you there is the greatest gift. If you would still like to give us something, here are a few ideas.">Att du är med är den finaste presenten. Vill du ändå ge oss något kommer några tips här.</p>
+      <ul>
+        <li data-en="A contribution of your choice to our honeymoon">Valfri summa till vår bröllopsresa</li>
+        <li data-en="Wine glasses">Vinglas</li>
+        <li data-en="Beer glasses">Ölglas</li>
+      </ul>
+    </section>
+
+    <!-- ===== OSA & KONTAKT ===== -->
+    <section id="osa">
+      <h2 data-en="RSVP &amp; contact">OSA &amp; kontakt</h2>
+      <p data-en="Please reply by [date].">Svara senast [datum].</p>
+
+      <!-- Svaret skickas av script.js till ert eget Google-skript, som mejlar er. -->
+      <form id="osaForm" method="post">
+        <!-- Dolt fält som stoppar robotar -->
+        <input type="text" name="webbplats" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <div class="field">
+          <label for="namn" data-en="Full name">För- och efternamn</label>
+          <input type="text" id="namn" name="namn" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="epost" data-en="Email">Mejladress</label>
+          <input type="email" id="epost" name="email" autocomplete="email" required>
+        </div>
+        <fieldset>
+          <legend data-en="Will you be joining us?">Kommer du?</legend>
+          <div class="choice">
+            <input type="radio" id="kommerJa" name="kommer" value="ja" required>
+            <label for="kommerJa" data-en="Yes, I'll be there">Ja, jag kommer</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="kommerNej" name="kommer" value="nej">
+            <label for="kommerNej" data-en="No, I can't make it">Nej, jag kan tyvärr inte</label>
+          </div>
+        </fieldset>
+        <div class="field" id="allergiField">
+          <label for="allergier" data-en="Allergies or dietary requirements">Allergier eller specialkost</label>
+          <textarea id="allergier" name="allergier" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="ovrigt" data-en="Anything else you'd like to tell us?">Något annat du vill berätta?</label>
+          <textarea id="ovrigt" name="ovrigt" rows="3"></textarea>
+        </div>
+        <button type="submit" class="button" data-en="Send reply">Skicka svar</button>
+        <p id="formStatus" role="status"></p>
+        <!-- Visas bara om svaret inte gick att skicka -->
+        <div id="replyCopy" hidden>
+          <div class="field">
+            <label for="replyText" data-en="Your reply">Ditt svar</label>
+            <textarea id="replyText" rows="7" readonly></textarea>
+          </div>
+          <button type="button" class="button" id="copyButton" data-en="Copy reply">Kopiera svaret</button>
+        </div>
+      </form>
+
+      <h3 data-en="Questions?">Frågor?</h3>
+      <p data-en="Send us an email and we'll help you.">Mejla oss så hjälper vi dig.</p>
+      <p><a href="mailto:brudparet2028@gmail.com">brudparet2028@gmail.com</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Johanna &amp; Oscar, 2028</p>
+  </footer>
+
+  <!-- ===== POPUP EFTER OSA ===== Texterna står i script.js -->
+  <dialog id="thanks" class="thanks" aria-labelledby="thanksTitle" aria-describedby="thanksText">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="thanks-card">
+      <h2 id="thanksTitle"></h2>
+      <p id="thanksText"></p>
+      <button type="button" class="button" id="thanksClose" data-en="Close" autofocus>Stäng</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
