@@ -127,9 +127,29 @@ address { margin-bottom: 1rem; font-style: normal; }
 .collage > :first-child { grid-column: span 2; grid-row: span 2; }
 .collage .photo-placeholder { background: var(--sage); }
 
-/* ===== ÖNSKELISTA ===== */
-#onskelista ul { margin: 2rem 0 0; padding: 0; list-style: none; }
-#onskelista li { margin-bottom: 0.75rem; font-size: 1.4rem; }
+/* ===== ÖNSKELISTA (etiketter som hänger från en kvist) ===== */
+.wishes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 0; margin: 2rem 0 0; padding: 0; list-style: none; }
+/* Kvistbitarna passar ihop, så grenen blir hel oavsett hur många etiketter det är */
+.wish { display: flex; flex-direction: column; align-items: center; width: 240px; background: url("images/kvist.svg") no-repeat top / 240px 70px; }
+.wish::before { content: ""; width: 2px; height: 62px; margin-top: 34px; background: var(--gold); }
+.wish:nth-child(even)::before { height: 78px; }
+.tag { flex: 1; display: flex; width: 214px; padding: 1px; background: var(--gold); transform: rotate(-1.5deg); }
+.wish:nth-child(even) .tag { transform: rotate(1.5deg); }
+.tag, .tag-inner { clip-path: polygon(22% 0, 78% 0, 100% 46px, 100% 100%, 0 100%, 0 46px); }
+.tag-inner { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 1.1rem 1.1rem 1.6rem; background: #fff; }
+.wish:nth-child(4n + 2) .tag-inner, .wish:nth-child(4n) .tag-inner { background: var(--sage-light); }
+.wish:nth-child(4n + 3) .tag-inner { background: var(--sand); }
+.tag-inner::before { content: ""; width: 18px; height: 18px; margin-bottom: 1.4rem; border: 3px solid var(--gold); border-radius: 50%; background: var(--beige); }
+.tag-inner h3 { margin: 0.75rem 0 0.35rem; }
+.tag-inner p { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+.tag-inner .wish-status { margin-top: auto; padding-top: 0.9rem; font-weight: 500; }
+.wish-button { min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 1.1rem; border: 1px solid var(--olive); background: transparent; color: var(--olive-dark); font: 500 1.05rem/1.4 var(--font-serif); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.wish-button:hover { background: var(--olive); color: #fff; }
+.wish.booked .tag-inner { background: var(--beige); }
+.wish.booked svg { opacity: 0.4; }
+.wish-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.wish-actions .wish-button { margin: 0; padding-inline: 1.5rem; }
+#wishDialog h3 { margin-bottom: 0.75rem; }
 
 /* ===== OSA ===== */
 #osa { background: var(--sage-light); }

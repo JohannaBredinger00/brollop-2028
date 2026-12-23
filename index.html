@@ -115,7 +115,7 @@
             <p data-en="There is free parking right next to the venue.">Det finns gratis parkering precis intill gården.</p>
             <figure class="venue-photo">
               <div class="venue-frame">
-                <img src="images/stallgarden-overview.jpg" alt="Stallgården" loading="lazy">
+                <img src="images/stallgarden.jpg" alt="Stallgården" loading="lazy">
                 <span class="parking-mark" aria-hidden="true">P</span>
               </div>
               <figcaption data-en="The car park is marked with a P, right by the road.">Parkeringen är markerad med ett P, precis vid vägen.</figcaption>
@@ -164,7 +164,7 @@
           <div class="photo-placeholder">david.jpg</div>
           <h3>David</h3>
           <!-- Byt adressen på båda ställena -->
-          <a href="mailto:david@example.com">david@example.com</a>
+          <a href="mailto:zevassus96@gmail.com">zevassus96@gmail.com</a>
         </article>
         <article class="person">
           <!-- Byt ut hela div:en mot: <img src="images/anthon.jpg" alt="Anthon"> -->
@@ -193,10 +193,42 @@
     <section id="onskelista">
       <h2 data-en="Wish list">Önskelista</h2>
       <p data-en="Having you there is the greatest gift. If you would still like to give us something, here are a few ideas.">Att du är med är den finaste presenten. Vill du ändå ge oss något kommer några tips här.</p>
-      <ul>
-        <li data-en="A contribution of your choice to our honeymoon">Valfri summa till vår bröllopsresa</li>
-        <li data-en="Wine glasses">Vinglas</li>
-        <li data-en="Beer glasses">Ölglas</li>
+      <!-- En etikett per önskning. Kopiera ett helt <li>-block för att lägga till fler.
+           data-wish="id" gör att önskningen kan bokas. Samma id ska finnas i Google-arket.
+           Utan data-wish kan hur många som helst ge samma sak. -->
+      <ul class="wishes">
+        <li class="wish">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><circle cx="64" cy="42" r="22" fill="#e3c27e"/><path d="M4 62C22 44 38 44 52 58C66 42 88 46 108 62" fill="#a9b596"/><path d="M8 72q8 -6 16 0t16 0t16 0t16 0t16 0t16 0M24 83q8 -6 16 0t16 0t16 0t16 0" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round"/><path d="M6 34C20 12 38 8 58 12" fill="none" stroke="#4c5636" stroke-width="2.2" stroke-dasharray=".5 6" stroke-linecap="round"/><path transform="translate(72 14) rotate(14) scale(.5)" d="M26 0C26 -4 18 -5 10 -5L-6 -24H-12L-5 -5H-18L-24 -12H-28L-24 0L-28 12H-24L-18 5H-5L-12 24H-6L10 5C18 5 26 4 26 0z" fill="#4c5636"/></svg>
+            <h3 data-en="The honeymoon">Bröllopsresan</h3>
+            <p data-en="Contribute any amount you like to our trip. [How to send it]">Bidra gärna med valfri summa till vår resa. [Swish eller annat sätt]</p>
+          </div></div>
+        </li>
+        <li class="wish" data-wish="vinglas">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><g transform="translate(6 4) rotate(-8 28 40) scale(.8)"><path d="M9 36C13 40 22 34 31 38C40 42 48 36 53 37C52 54 42 62 31 62C20 62 10 53 9 36z" fill="#c9a24e" opacity=".7"/><path d="M13 4H49C54 26 54 62 31 62C8 62 8 26 13 4zM31 62V98M14 99H48" fill="none" stroke="#4c5636" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(56 0) rotate(8 28 40) scale(.8)"><path d="M9 36C13 40 22 34 31 38C40 42 48 36 53 37C52 54 42 62 31 62C20 62 10 53 9 36z" fill="#c9a24e" opacity=".7"/><path d="M13 4H49C54 26 54 62 31 62C8 62 8 26 13 4zM31 62V98M14 99H48" fill="none" stroke="#4c5636" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <h3 data-en="Wine glasses">Vinglas</h3>
+            <p data-en="For dinners with you around the table. [Model or shop]">Till middagar med er runt bordet. [Modell eller butik]</p>
+            <p class="wish-status" role="status"></p>
+            <button type="button" class="wish-button" hidden></button>
+          </div></div>
+        </li>
+        <li class="wish" data-wish="olglas">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><g transform="translate(31 2) scale(.83)"><path d="M11 30H51L46 94C46 97 43 99 40 99H22C19 99 16 97 16 94z" fill="#c9a24e" opacity=".7"/><path d="M8 26C4 16 14 8 21 13C25 4 39 4 42 12C51 8 58 18 53 27C49 32 13 32 8 26z" fill="#ffffff" stroke="#4c5636" stroke-width="3"/><path d="M11 30L16 94C16 97 19 99 22 99H40C43 99 46 97 46 94L51 30" fill="none" stroke="#4c5636" stroke-width="3" stroke-linecap="round"/></g></svg>
+            <h3 data-en="Beer glasses">Ölglas</h3>
+            <p data-en="For summer evenings in the sun. [Model or shop]">Till sommarkvällar i solen. [Modell eller butik]</p>
+            <p class="wish-status" role="status"></p>
+            <button type="button" class="wish-button" hidden></button>
+          </div></div>
+        </li>
+        <li class="wish">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><path d="M56 70C40 62 34 44 40 26C48 30 54 38 56 46C58 38 64 30 72 26C78 44 72 62 56 70z" fill="#a9b596"/><path d="M56 70C36 72 18 62 12 42C30 40 48 50 56 70zM56 70C76 72 94 62 100 42C82 40 64 50 56 70z" fill="#c9a24e" opacity=".7"/><path d="M56 70C46 54 46 28 56 12C66 28 66 54 56 70zM56 70C36 72 18 62 12 42C24 41 36 45 45 53M56 70C76 72 94 62 100 42C88 41 76 45 67 53M20 82q9 -6 18 0t18 0t18 0t18 0" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 data-en="An experience">En upplevelse</h3>
+            <p data-en="A spa day, a hotel night or a nice dinner for two.">Spa, en hotellnatt eller en god middag för två.</p>
+          </div></div>
+        </li>
       </ul>
     </section>
 
@@ -258,6 +290,18 @@
   <footer>
     <p>Johanna &amp; Oscar, 2028</p>
   </footer>
+
+  <!-- ===== POPUP FÖR ATT BOKA EN ÖNSKNING ===== -->
+  <dialog id="wishDialog" class="thanks" aria-labelledby="wishTitle" aria-describedby="wishText">
+    <div class="thanks-card">
+      <h3 id="wishTitle"></h3>
+      <p id="wishText"></p>
+      <div class="wish-actions">
+        <button type="button" class="button" id="wishConfirm"></button>
+        <button type="button" class="wish-button" id="wishCancel" data-en="Cancel">Avbryt</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ===== POPUP EFTER OSA ===== Texterna står i script.js -->
   <dialog id="thanks" class="thanks" aria-labelledby="thanksTitle" aria-describedby="thanksText">

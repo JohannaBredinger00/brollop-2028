@@ -14,6 +14,7 @@ function setLanguage(lang) {
   langToggle.lang = lang === "sv" ? "en" : "sv";
   formStatus.textContent = "";
   replyCopy.hidden = true;
+  renderWishes();
 }
 
 // ===== MENY PÅ MOBIL =====
@@ -102,7 +103,7 @@ osaForm.addEventListener("submit", async (event) => {
     allergiField.hidden = false;
     document.getElementById("allergier").disabled = false;
     formStatus.textContent = "";
-    showThanks(coming);
+    showThanks(coming ? texts[currentLang].sentYes : texts[currentLang].sentNo, coming);
   } catch (error) {
     console.error(error);
     const t = texts[currentLang];
@@ -131,12 +132,12 @@ const thanks = document.getElementById("thanks");
 const canvas = document.getElementById("confetti");
 let petalFrame = 0;
 
-function showThanks(coming) {
-  const t = texts[currentLang];
-  document.getElementById("thanksTitle").textContent = t.thanks;
-  document.getElementById("thanksText").textContent = coming ? t.sentYes : t.sentNo;
+// Används efter OSA och när någon har bokat eller ångrat en önskning
+function showThanks(text, withPetals, title = texts[currentLang].thanks) {
+  document.getElementById("thanksTitle").textContent = title;
+  document.getElementById("thanksText").textContent = text;
   thanks.showModal();
-  if (coming) startPetals();
+  if (withPetals) startPetals();
 }
 
 function startPetals() {
@@ -224,6 +225,137 @@ thanks.addEventListener("close", () => {
   cancelAnimationFrame(petalFrame);
   canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
 });
+
+// ===== ÖNSKELISTA =====
+// Vad som är bokat hämtas från ert Google-ark när sidan öppnas.
+const wishTexts = {
+  sv: {
+    buy: "Jag köper detta", undo: "Ångra", left: (n) => `${n} kvar`, booked: "Redan bokad", mine: "Bokad av dig",
+    title: (w) => `Köper du ${w.toLowerCase()}?`,
+    text: "Då visas det som bokat för andra gäster. Johanna och Oscar ser inte vem som har bokat.",
+    confirm: "Ja, boka", saving: "Sparar…",
+    done: "Din bokning är sparad. Nu är det bara att köpa presenten och ta med den den 13 maj! Ändrar du dig klickar du på Ångra i önskelistan.",
+    undoneTitle: "avbokat",
+    undone: "Din bokning är borttagen, så nu kan någon annan välja presenten. Titta gärna om det finns något annat du vill ge.",
+    taken: "Någon annan hann före. Välj gärna något annat.",
+    failed: "Det gick inte att spara. Försök igen om en stund.",
+    offline: "Bokningen går inte att nå just nu."
+  },
+  en: {
+    buy: "I'll buy this", undo: "Undo", left: (n) => `${n} left`, booked: "Already taken", mine: "Booked by you",
+    title: (w) => `Are you buying ${w.toLowerCase()}?`,
+    text: "It will then show as taken for other guests. Johanna and Oscar can't see who booked it.",
+    confirm: "Yes, book it", saving: "Saving…",
+    done: "Your booking is saved. All that's left is to buy the gift and bring it on 13 May! If you change your mind, click Undo in the wish list.",
+    undoneTitle: "cancelled",
+    undone: "Your booking has been removed, so someone else can now choose this gift. Feel free to see if there is something else you would like to give.",
+    taken: "Someone else got there first. Please choose something else.",
+    failed: "It could not be saved. Please try again in a moment.",
+    offline: "Booking is unavailable right now."
+  }
+};
+const wishItems = document.querySelectorAll("[data-wish]");
+const wishDialog = document.getElementById("wishDialog");
+const wishConfirm = document.getElementById("wishConfirm");
+let wishStock = null;      // null = hämtas, false = gick inte att hämta
+let wishBusy = "";         // önskningen som sparas just nu
+let wishMessage = {};      // felmeddelande per önskning
+let chosenWish = null;
+
+// Koden för en egen bokning sparas i gästens webbläsare, så att den går att ångra
+function getMyWishes() {
+  try { return JSON.parse(localStorage.getItem("wishes")) || {}; } catch (e) { return {}; }
+}
+function setMyWish(id, code) {
+  const mine = getMyWishes();
+  if (code) mine[id] = code; else delete mine[id];
+  try { localStorage.setItem("wishes", JSON.stringify(mine)); } catch (e) { /* lagring avstängd */ }
+}
+
+function renderWishes() {
+  const t = wishTexts[currentLang];
+  const mine = getMyWishes();
+  wishItems.forEach((item) => {
+    const id = item.dataset.wish;
+    const status = item.querySelector(".wish-status");
+    const button = item.querySelector(".wish-button");
+    const stock = wishStock && wishStock[id];
+    const left = stock ? stock.antal - stock.bokade : 0;
+    const isMine = Boolean(stock && mine[id]);
+
+    item.classList.toggle("booked", Boolean(stock) && left <= 0);
+    button.hidden = !stock || (left <= 0 && !isMine);
+    button.disabled = Boolean(wishBusy);
+    button.textContent = isMine ? t.undo : t.buy;
+
+    if (wishBusy === id) status.textContent = t.saving;
+    else if (wishMessage[id]) status.textContent = t[wishMessage[id]];
+    else if (wishStock === null) status.textContent = "";
+    else if (!stock) status.textContent = t.offline;
+    else if (isMine) status.textContent = t.mine;
+    else if (left <= 0) status.textContent = t.booked;
+    else status.textContent = stock.antal > 1 ? t.left(left) : "";
+  });
+}
+
+async function loadWishes() {
+  try {
+    const response = await fetch(SEND_URL);
+    const result = await response.json();
+    wishStock = result.ok ? result.onskningar : false;
+  } catch (error) {
+    console.error(error);
+    wishStock = false;
+  }
+  renderWishes();
+}
+
+async function saveWish(id, type) {
+  const code = type === "boka"
+    ? Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(16).padStart(2, "0")).join("")
+    : getMyWishes()[id];
+  wishBusy = id;
+  wishMessage = {};
+  renderWishes();
+  try {
+    const response = await fetch(SEND_URL, { method: "POST", body: new URLSearchParams({ typ: type, id, kod: code }) });
+    const result = await response.json();
+    if (result.onskningar) wishStock = result.onskningar;
+    if (result.ok) setMyWish(id, type === "boka" ? code : "");
+    else wishMessage[id] = result.full ? "taken" : "failed";
+  } catch (error) {
+    console.error(error);
+    wishMessage[id] = "failed";
+  }
+  wishBusy = "";
+  renderWishes();
+  if (wishMessage[id]) return; // Gick det fel står det på etiketten i stället
+  const t = wishTexts[currentLang];
+  if (type === "boka") showThanks(t.done, true);
+  else showThanks(t.undone, false, t.undoneTitle);
+}
+
+wishItems.forEach((item) => {
+  const id = item.dataset.wish;
+  item.querySelector(".wish-button").addEventListener("click", () => {
+    if (getMyWishes()[id]) { saveWish(id, "angra"); return; }
+    const t = wishTexts[currentLang];
+    chosenWish = id;
+    document.getElementById("wishTitle").textContent = t.title(item.querySelector("h3").textContent);
+    document.getElementById("wishText").textContent = t.text;
+    wishConfirm.textContent = t.confirm;
+    wishDialog.showModal();
+  });
+});
+wishConfirm.addEventListener("click", () => {
+  wishDialog.close();
+  saveWish(chosenWish, "boka");
+});
+document.getElementById("wishCancel").addEventListener("click", () => wishDialog.close());
+wishDialog.addEventListener("click", (event) => {
+  if (event.target === wishDialog) wishDialog.close();
+});
+loadWishes();
 
 // ===== STARTSPRÅK =====
 // Länken index.html?lang=en öppnar sidan direkt på engelska.
