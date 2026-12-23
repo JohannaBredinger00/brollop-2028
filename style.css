@@ -150,6 +150,27 @@ address { margin-bottom: 1rem; font-style: normal; }
 .wish-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .wish-actions .wish-button { margin: 0; padding-inline: 1.5rem; }
 #wishDialog h3 { margin-bottom: 0.75rem; }
+.tag-inner .tag-bottom { margin-top: auto; }
+#experience .tag, #honeymoon .tag { cursor: pointer; }
+
+/* Popup för upplevelser och bröllopsresan */
+.exp-card { width: min(100%, 500px); }
+.exp-card h3 { margin-bottom: 1.25rem; }
+#expForm { max-width: none; margin: 0; padding: 0; background: none; }
+#expForm .button { width: auto; }
+#expStatus { margin: 1rem 0 0; text-align: center; }
+#expStatus:empty { display: none; }
+#expPay:focus { outline: none; }
+.swish { margin: 0 0 1.25rem; padding: 1rem; background: var(--sage-light); }
+.swish div + div { margin-top: 0.75rem; }
+.swish dt { font-size: 1.05rem; }
+.swish dd { margin: 0; font-size: 1.4rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.exp-card .exp-help { margin: 1.5rem auto 1rem; font-size: 1.05rem; }
+/* Swish-knappen behövs bara på mobil och surfplatta, där appen finns */
+#swishLink { display: none; }
+@media (pointer: coarse) {
+  #swishLink { display: inline-block; }
+}
 
 /* ===== OSA ===== */
 #osa { background: var(--sage-light); }

@@ -15,6 +15,7 @@ function setLanguage(lang) {
   formStatus.textContent = "";
   replyCopy.hidden = true;
   renderWishes();
+  renderExperience();
 }
 
 // ===== MENY PÅ MOBIL =====
@@ -137,10 +138,15 @@ function showThanks(text, withPetals, title = texts[currentLang].thanks) {
   document.getElementById("thanksTitle").textContent = title;
   document.getElementById("thanksText").textContent = text;
   thanks.showModal();
-  if (withPetals) startPetals();
+  if (withPetals) startPetals(canvas);
 }
 
-function startPetals() {
+function stopPetals(canvas) {
+  cancelAnimationFrame(petalFrame);
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function startPetals(canvas) {
   // Ingen animation för den som har valt minskad rörelse på sin enhet
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -221,10 +227,7 @@ document.getElementById("thanksClose").addEventListener("click", () => thanks.cl
 thanks.addEventListener("click", (event) => {
   if (event.target === thanks) thanks.close();
 });
-thanks.addEventListener("close", () => {
-  cancelAnimationFrame(petalFrame);
-  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
-});
+thanks.addEventListener("close", () => stopPetals(canvas));
 
 // ===== ÖNSKELISTA =====
 // Vad som är bokat hämtas från ert Google-ark när sidan öppnas.
@@ -255,6 +258,8 @@ const wishTexts = {
   }
 };
 const wishItems = document.querySelectorAll("[data-wish]");
+const wishList = document.querySelector(".wishes");
+const wishOrder = [...wishList.children]; // er rangordning från index.html
 const wishDialog = document.getElementById("wishDialog");
 const wishConfirm = document.getElementById("wishConfirm");
 let wishStock = null;      // null = hämtas, false = gick inte att hämta
@@ -296,6 +301,14 @@ function renderWishes() {
     else if (left <= 0) status.textContent = t.booked;
     else status.textContent = stock.antal > 1 ? t.left(left) : "";
   });
+  sortWishes();
+}
+
+// Flyttar det som är slutbokat sist. Blir det ledigt igen hamnar det på sin gamla plats.
+function sortWishes() {
+  const isBooked = (item) => item.classList.contains("booked");
+  const sorted = [...wishOrder.filter((item) => !isBooked(item)), ...wishOrder.filter(isBooked)];
+  if (sorted.some((item, i) => item !== wishList.children[i])) wishList.append(...sorted);
 }
 
 async function loadWishes() {
@@ -356,6 +369,134 @@ wishDialog.addEventListener("click", (event) => {
   if (event.target === wishDialog) wishDialog.close();
 });
 loadWishes();
+
+// ===== UPPLEVELSER OCH BRÖLLOPSRESAN =====
+const expTexts = {
+  sv: {
+    title: { upplevelse: "Ge oss en upplevelse", resa: "Bidra till bröllopsresan" },
+    names: { spa: "Spa", hotell: "Hotellnatt", middag: "Middag för två", resa: "Bröllopsresan" },
+    place: {
+      "": "Har du en särskild plats i tanke? (valfritt)",
+      spa: "Har du ett särskilt spa i tanke? (valfritt)",
+      hotell: "Har du ett särskilt hotell i tanke? (valfritt)",
+      middag: "Var tycker du att vi ska äta? (valfritt)",
+      resa: "Vill du skicka med en hälsning? (valfritt)"
+    },
+    gift: "Bröllopspresent",
+    pay: "Vi har fått ditt meddelande. Swisha det belopp du vill ge till numret här nedanför.",
+    noNumber: "Vi har fått ditt meddelande. Mejla oss på brudparet2028@gmail.com så får du vårt Swishnummer.",
+    copy: "Kopiera numret", copied: "Kopierat!", saving: "Skickar…",
+    failed: "Det gick inte att skicka. Försök igen, eller mejla oss på brudparet2028@gmail.com."
+  },
+  en: {
+    title: { upplevelse: "Give us an experience", resa: "Contribute to our honeymoon" },
+    names: { spa: "Spa", hotell: "Hotel night", middag: "Dinner for two", resa: "Honeymoon" },
+    place: {
+      "": "Do you have a particular place in mind? (optional)",
+      spa: "Do you have a particular spa in mind? (optional)",
+      hotell: "Do you have a particular hotel in mind? (optional)",
+      middag: "Where do you think we should eat? (optional)",
+      resa: "Would you like to include a greeting? (optional)"
+    },
+    gift: "Wedding gift",
+    pay: "We have received your message. Swish any amount you like to the number below.",
+    noNumber: "We have received your message. Email us at brudparet2028@gmail.com for our Swish number.",
+    copy: "Copy number", copied: "Copied!", saving: "Sending…",
+    failed: "It could not be sent. Please try again, or email us at brudparet2028@gmail.com."
+  }
+};
+const expDialog = document.getElementById("expDialog");
+const expForm = document.getElementById("expForm");
+const expPetals = document.getElementById("expPetals");
+const expPay = document.getElementById("expPay");
+const expStatus = document.getElementById("expStatus");
+const swishCopy = document.getElementById("swishCopy");
+
+const expChoices = document.getElementById("expChoices");
+let expKind = "upplevelse"; // eller "resa"
+
+function getChoice() {
+  return expKind === "resa" ? "resa" : expForm.elements.val.value;
+}
+
+function renderExperience() {
+  const t = expTexts[currentLang];
+  document.getElementById("expTitle").textContent = t.title[expKind];
+  document.getElementById("expPlatsLabel").textContent = t.place[getChoice()];
+  swishCopy.textContent = t.copy;
+}
+
+function openExperience(kind) {
+  expKind = kind;
+  expChoices.hidden = kind === "resa";
+  expChoices.disabled = kind === "resa";
+  document.getElementById("expTipsField").hidden = kind !== "resa";
+  document.getElementById("expTips").disabled = kind !== "resa";
+  expForm.reset();
+  expForm.hidden = false;
+  document.getElementById("expTitle").hidden = false;
+  expPay.hidden = true;
+  expStatus.textContent = "";
+  renderExperience();
+  expDialog.showModal();
+}
+
+function showSwish(number, choice) {
+  const t = expTexts[currentLang];
+  const message = `${t.gift}: ${t.names[choice]}`;
+  document.getElementById("expPayText").textContent = number ? t.pay : t.noNumber;
+  document.getElementById("expSwish").hidden = !number;
+  document.getElementById("swishNumber").textContent = number;
+  document.getElementById("swishMessage").textContent = message;
+  // Öppnar Swish med nummer och meddelande ifyllt. Gästen skriver själv beloppet.
+  document.getElementById("swishLink").href =
+    `https://app.swish.nu/1/p/sw/?sw=${number.replace(/\D/g, "")}&msg=${encodeURIComponent(message)}&cur=SEK&edit=amt,msg&src=qr`;
+  expForm.hidden = true;
+  expPay.hidden = false;
+  document.getElementById("expTitle").hidden = true;
+  expPay.focus();
+  startPetals(expPetals);
+}
+
+expForm.addEventListener("change", renderExperience);
+expForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = new URLSearchParams(new FormData(expForm));
+  const choice = getChoice();
+  data.set("typ", "upplevelse");
+  data.set("val", choice);
+  const button = document.getElementById("expSend");
+  button.disabled = true;
+  expStatus.textContent = expTexts[currentLang].saving;
+  try {
+    const response = await fetch(SEND_URL, { method: "POST", body: data });
+    const result = await response.json();
+    if (!result.ok) throw new Error("Valet togs inte emot");
+    showSwish(result.swish || "", choice);
+  } catch (error) {
+    console.error(error);
+    expStatus.textContent = expTexts[currentLang].failed;
+  }
+  button.disabled = false;
+});
+
+swishCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("swishNumber").textContent);
+    swishCopy.textContent = expTexts[currentLang].copied;
+  } catch (e) {
+    getSelection().selectAllChildren(document.getElementById("swishNumber")); // Gästen kan då kopiera själv
+  }
+});
+
+// Hela etiketten går att klicka på, inte bara knappen
+document.querySelector("#experience .tag").addEventListener("click", () => openExperience("upplevelse"));
+document.querySelector("#honeymoon .tag").addEventListener("click", () => openExperience("resa"));
+expDialog.querySelectorAll("[data-close]").forEach((button) => {
+  button.addEventListener("click", () => expDialog.close());
+});
+expDialog.addEventListener("close", () => stopPetals(expPetals));
+renderExperience();
 
 // ===== STARTSPRÅK =====
 // Länken index.html?lang=en öppnar sidan direkt på engelska.
