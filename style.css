@@ -144,6 +144,8 @@ address { margin-bottom: 1rem; font-style: normal; }
 .tag-inner p { margin: 0; font-size: 1.1rem; line-height: 1.45; }
 .tag-inner .wish-status { margin-top: auto; padding-top: 0.9rem; font-weight: 500; }
 .wish-button { min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 1.1rem; border: 1px solid var(--olive); background: transparent; color: var(--olive-dark); font: 500 1.05rem/1.4 var(--font-serif); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.wish-more { margin-top: 2.5rem; padding: 0.6rem 2rem; }
+.wish:focus { outline: none; }
 .wish-button:hover { background: var(--olive); color: #fff; }
 .wish.booked .tag-inner { background: var(--beige); }
 .wish.booked svg { opacity: 0.4; }

@@ -233,6 +233,7 @@ thanks.addEventListener("close", () => stopPetals(canvas));
 // Vad som är bokat hämtas från ert Google-ark när sidan öppnas.
 const wishTexts = {
   sv: {
+    more: "Visa mer", less: "Visa färre",
     buy: "Jag köper detta", undo: "Ångra", left: (n) => `${n} kvar`, booked: "Redan bokad", mine: "Bokad av dig",
     title: (w) => `Köper du ${w.toLowerCase()}?`,
     text: "Då visas det som bokat för andra gäster. Johanna och Oscar ser inte vem som har bokat.",
@@ -245,6 +246,7 @@ const wishTexts = {
     offline: "Bokningen går inte att nå just nu."
   },
   en: {
+    more: "Show more", less: "Show fewer",
     buy: "I'll buy this", undo: "Undo", left: (n) => `${n} left`, booked: "Already taken", mine: "Booked by you",
     title: (w) => `Are you buying ${w.toLowerCase()}?`,
     text: "It will then show as taken for other guests. Johanna and Oscar can't see who booked it.",
@@ -304,12 +306,46 @@ function renderWishes() {
   sortWishes();
 }
 
-// Flyttar det som är slutbokat sist. Blir det ledigt igen hamnar det på sin gamla plats.
+// Flyttar det som andra har bokat sist. Blir det ledigt igen hamnar det på sin gamla plats.
+// Gästens egen bokning står kvar, så att den är lätt att hitta och ångra.
 function sortWishes() {
-  const isBooked = (item) => item.classList.contains("booked");
-  const sorted = [...wishOrder.filter((item) => !isBooked(item)), ...wishOrder.filter(isBooked)];
+  const mine = getMyWishes();
+  const isLast = (item) => item.classList.contains("booked") && !mine[item.dataset.wish];
+  const sorted = [...wishOrder.filter((item) => !isLast(item)), ...wishOrder.filter(isLast)];
   if (sorted.some((item, i) => item !== wishList.children[i])) wishList.append(...sorted);
+  showWishes();
 }
+
+// Så många önskningar visas innan gästen klickar på "Visa mer"
+const WISHES_SHOWN = 4;
+let showAllWishes = false;
+const moreButton = document.createElement("button");
+moreButton.type = "button";
+moreButton.className = "wish-button wish-more";
+wishList.after(moreButton);
+
+function showWishes() {
+  const t = wishTexts[currentLang];
+  [...wishList.children].forEach((item, i) => { item.hidden = !showAllWishes && i >= WISHES_SHOWN; });
+  moreButton.hidden = wishOrder.length <= WISHES_SHOWN;
+  moreButton.textContent = showAllWishes ? t.less : t.more;
+  moreButton.setAttribute("aria-expanded", String(showAllWishes));
+}
+
+moreButton.addEventListener("click", () => {
+  const before = moreButton.getBoundingClientRect().top;
+  showAllWishes = !showAllWishes;
+  showWishes();
+  if (showAllWishes) {
+    // Flyttar tangentbordsfokus till det första nya kortet
+    const firstNew = wishList.children[WISHES_SHOWN];
+    firstNew.tabIndex = -1;
+    firstNew.focus({ preventScroll: true });
+  } else {
+    // Håller kvar knappen på samma plats på skärmen när korten fälls ihop
+    window.scrollBy({ top: moreButton.getBoundingClientRect().top - before, behavior: "instant" });
+  }
+});
 
 async function loadWishes() {
   try {
@@ -368,6 +404,7 @@ document.getElementById("wishCancel").addEventListener("click", () => wishDialog
 wishDialog.addEventListener("click", (event) => {
   if (event.target === wishDialog) wishDialog.close();
 });
+renderWishes();
 loadWishes();
 
 // ===== UPPLEVELSER OCH BRÖLLOPSRESAN =====
