@@ -32,6 +32,14 @@ menu.addEventListener("click", (event) => {
   if (event.target.closest("a")) toggleMenu(false);
 });
 
+// ===== KORT SOM VÄNDS (toastmasters) =====
+document.querySelectorAll(".flip").forEach((card) => {
+  card.addEventListener("click", () => {
+    const flipped = card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", String(flipped));
+  });
+});
+
 // ===== FÄLLBARA RUTOR =====
 // När en ruta ovanför stängs flyttas sidan. Detta håller kvar den klickade rubriken på samma plats.
 document.querySelectorAll(".accordion summary").forEach((summary) => {

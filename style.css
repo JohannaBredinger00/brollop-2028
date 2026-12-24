@@ -117,6 +117,22 @@ address { margin-bottom: 1rem; font-style: normal; }
 /* Bildernas välvda form följer blomsterbågen */
 .person img, .person .photo-placeholder { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 0 0; outline: 1px solid var(--gold); outline-offset: 8px; }
 .person h3 { margin-top: 1.75rem; }
+
+/* Kortet vänds när man klickar på fotot */
+.flip { display: block; width: 100%; padding: 0; border: 0; border-radius: 999px 999px 0 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 1200px; }
+.flip:focus-visible { outline-offset: 14px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform 0.7s ease; }
+.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { grid-area: 1 / 1; position: relative; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s 0.35s; }
+.flip-back { display: grid; place-items: center; padding: 5rem 1.25rem 1.25rem; border-radius: 999px 999px 0 0; background: var(--sage-light); outline: 1px solid var(--gold); outline-offset: 8px; font-size: 1.1rem; line-height: 1.45; transform: rotateY(180deg); visibility: hidden; }
+.flip-back { align-content: center; gap: 0.5rem; }
+.fact { display: block; line-height: 1.3; }
+.fact b { font-weight: 600; color: var(--olive); }
+.flipped .flip-back { visibility: visible; }
+.flipped .flip-front { visibility: hidden; }
+.flip-hint { position: absolute; left: 50%; bottom: 1rem; padding: 0.3rem 1rem; background: var(--beige); color: var(--gold-dark); font-size: 1.05rem; white-space: nowrap; transform: translateX(-50%); }
+.flip:hover .flip-hint { background: var(--gold-dark); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .flip-inner, .flip-front, .flip-back { transition: none; } }
 .person a { overflow-wrap: anywhere; }
 .photo-placeholder { display: grid; place-items: center; background: var(--sage-light); font-size: 1rem; }
 
@@ -200,12 +216,28 @@ form .button { width: 100%; }
 .thanks-card h2::after { margin: 0.75rem auto 1.25rem; }
 .thanks-card p { margin-bottom: 1.75rem; }
 
+/* ===== FAQ-SIDAN ===== */
+.menu a[aria-current="page"] { color: var(--gold-dark); text-decoration: underline; }
+/* Ljusslingan med glödlampor hänger högst upp, över hela bredden */
+.faq-hero { padding-block: 12rem 4rem; background: url("images/ljusslinga.svg?v=3") repeat-x center 0.75rem / 480px 170px var(--sage-light); }
+.faq-hero h1 { margin-bottom: 1rem; font-size: clamp(1.7rem, 6vw, 3rem); font-weight: 400; letter-spacing: 0.16em; margin-right: -0.16em; }
+.faq h2 { margin-top: 4rem; font-size: 1.5rem; }
+.faq h2:first-child { margin-top: 0; }
+.faq h2::after { margin: 0.9rem auto 0; }
+.faq .accordion { margin-top: 1.5rem; }
+.faq summary { font-size: 1.3rem; }
+/* Popup med parkeringsbilden */
+.photo-card { width: min(100%, 560px); padding: 2rem 1.75rem; }
+.photo-card .venue-photo { max-width: min(100%, 56vh); margin-block: 0 1.5rem; }
+.faq-contact { background: var(--sand); }
+.faq-contact .button { margin-top: 1rem; }
+
 /* ===== SIDFOT ===== */
 footer { padding: 2.25rem; background: var(--olive); color: #fbf8f0; text-align: center; }
 footer p { margin-bottom: 0; }
 
 /* ===== SURFPLATTA OCH MOBIL ===== */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .site-header { gap: 0.75rem; }
   .menu-toggle { display: block; }
   .menu { display: none; order: 3; width: 100%; max-height: 75vh; overflow-y: auto; }

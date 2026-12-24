@@ -6,7 +6,7 @@
   <!-- Ber sökmotorer att inte visa sidan i sökresultat -->
   <meta name="robots" content="noindex">
   <title data-en="Johanna &amp; Oscar's wedding">Johanna &amp; Oscars bröllop</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
         <li><a href="#toastmasters" data-en="Toastmasters">Toastmasters</a></li>
         <li><a href="#bilder" data-en="Photos">Bilder</a></li>
         <li><a href="#onskelista" data-en="Wish list">Önskelista</a></li>
+        <li><a href="faq.html" data-en="FAQ">Frågor &amp; svar</a></li>
         <li><a href="#osa" data-en="RSVP">OSA</a></li>
       </ul>
     </nav>
@@ -115,7 +116,7 @@
             <p data-en="There is free parking right next to the venue.">Det finns gratis parkering precis intill gården.</p>
             <figure class="venue-photo">
               <div class="venue-frame">
-                <img src="images/stallgarden.jpg" alt="Stallgården" loading="lazy">
+                <img src="images/stallgarden-overview.jpg" alt="Stallgården" loading="lazy">
                 <span class="parking-mark" aria-hidden="true">P</span>
               </div>
               <figcaption data-en="The car park is marked with a P, right by the road.">Parkeringen är markerad med ett P, precis vid vägen.</figcaption>
@@ -155,20 +156,46 @@
     </section>
 
     <!-- ===== TOASTMASTERS ===== -->
+    <!-- Klick på ett foto vänder kortet och visar presentationen.
+         En rad per punkt: rubriken står i <b> och svaret i <span> efter. Håll svaren korta. -->
     <section id="toastmasters">
       <h2 data-en="Our toastmasters">Våra toastmasters</h2>
       <p data-en="David and Anthon will guide us through the evening. Would you like to give a speech? Send them an email.">David och Anthon guidar oss genom kvällen. Vill du hålla tal? Mejla dem.</p>
       <div class="grid">
         <article class="person">
-          <!-- Byt ut hela div:en mot: <img src="images/david.jpg" alt="David"> -->
-          <div class="photo-placeholder">david.jpg</div>
+          <button type="button" class="flip" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <img src="images/david.jpg" alt="">
+                <span class="flip-hint" data-en="Meet David">Lär känna David</span>
+              </span>
+              <span class="flip-back">
+                <span class="fact"><b data-en="Known Oscar since:">Känt Oscar sedan:</b> <span data-en="2018">2018</span></span>
+                <span class="fact"><b data-en="Speciality:">Specialitet:</b> <span data-en="Great at every sport he has never tried">Bra på alla sporter han aldrig testat</span></span>
+                <span class="fact"><b data-en="Weakness:">Svaghet:</b> <span data-en="[fill in]">[fyll i]</span></span>
+                <span class="fact"><b data-en="Bribe him with:">Muta honom med:</b> <span data-en="A big bear hug">En bamsekram</span></span>
+              </span>
+            </span>
+          </button>
           <h3>David</h3>
           <!-- Byt adressen på båda ställena -->
           <a href="mailto:zevassus96@gmail.com">zevassus96@gmail.com</a>
         </article>
         <article class="person">
-          <!-- Byt ut hela div:en mot: <img src="images/anthon.jpg" alt="Anthon"> -->
-          <div class="photo-placeholder">anthon.jpg</div>
+          <button type="button" class="flip" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <img src="images/anthon.jpg" alt="">
+                <span class="flip-hint" data-en="Meet Anthon">Lär känna Anthon</span>
+              </span>
+              <span class="flip-back">
+                <span class="fact"><b data-en="Known Oscar since:">Känt Oscar sedan:</b> <span data-en="2014">2014</span></span>
+                <span class="fact"><b data-en="Speciality:">Specialitet:</b> <span data-en="Insane dance moves after midnight">Sjuka dansmoves efter kl. 00:00</span></span>
+                <span class="fact"><b data-en="Weakness:">Svaghet:</b> <span data-en="Low door frames">Låga dörrkarmar</span></span>
+                <span class="fact"><b data-en="Bribe him with:">Muta honom med:</b> <span data-en="[fill in]">[fyll i]</span></span>
+              </span>
+            </span>
+          </button>
           <h3>Anthon</h3>
           <a href="mailto:anthon@example.com">anthon@example.com</a>
         </article>
@@ -233,11 +260,38 @@
             <button type="button" class="wish-button" hidden></button>
           </div></div>
         </li>
-         <li class="wish" data-wish="Gryta">
+        <li class="wish" data-wish="gryta">
           <div class="tag"><div class="tag-inner">
-            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><g transform="translate(31 2) scale(.83)"><path d="M11 30H51L46 94C46 97 43 99 40 99H22C19 99 16 97 16 94z" fill="#c9a24e" opacity=".7"/><path d="M8 26C4 16 14 8 21 13C25 4 39 4 42 12C51 8 58 18 53 27C49 32 13 32 8 26z" fill="#ffffff" stroke="#4c5636" stroke-width="3"/><path d="M11 30L16 94C16 97 19 99 22 99H40C43 99 46 97 46 94L51 30" fill="none" stroke="#4c5636" stroke-width="3" stroke-linecap="round"/></g></svg>
-            <h3 data-en="Cast iron pot">Gjutgärnsgryta</h3>
-            <p data-en="For slow Sunday dinners. [Model or shop]">Till långkok på söndagar.</p>
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><path d="M24 42H88V66C88 74 82 80 74 80H38C30 80 24 74 24 66z" fill="#a9b596"/><path d="M22 42C24 28 40 23 56 23C72 23 88 28 90 42z" fill="#c9a24e" opacity=".8"/><path d="M24 42V66C24 74 30 80 38 80H74C82 80 88 74 88 66V42M19 42H93M22 42C24 28 40 23 56 23C72 23 88 28 90 42M24 50H17C12 50 12 60 17 60H24M88 50H95C100 50 100 60 95 60H88M56 23V18" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 14H63" fill="none" stroke="#4c5636" stroke-width="6" stroke-linecap="round"/></svg>
+            <h3 data-en="Cast iron pot">Gjutjärnsgryta</h3>
+            <p data-en="For slow Sunday dinners. [Model or shop]">Till långkok på söndagar. [Modell, butik]</p>
+            <p class="wish-status" role="status"></p>
+            <button type="button" class="wish-button" hidden></button>
+          </div></div>
+        </li>
+        <li class="wish" data-wish="vattenkokare">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><path d="M36 28H70L78 74H28z" fill="#a9b596"/><path d="M26 74H80V82H26z" fill="#c9a24e"/><path d="M37 28C39 18 67 18 69 28z" fill="#c9a24e" opacity=".8"/><path d="M36 28L28 74H78L70 28M33 28H73M37 28C39 18 67 18 69 28M26 74H80V82H26zM34 40L20 32L25 49L31 56M72 34H84C92 34 94 42 92 50L89 62C88 66 84 67 81 64L76 62" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="16" r="4" fill="#4c5636"/><path d="M14 24C10 20 18 16 14 11M22 22C18 18 26 14 22 9" fill="none" stroke="#4c5636" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <h3 data-en="Kettle">Vattenkokare</h3>
+            <p data-en="For cosy tea evenings. [Smeg, colour]">Till mysiga tekvällar. [Smeg, färg]</p>
+            <p class="wish-status" role="status"></p>
+            <button type="button" class="wish-button" hidden></button>
+          </div></div>
+        </li>
+        <li class="wish" data-wish="brödrost">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><path d="M36 38V17C28 13 34 5 42 7H70C78 5 84 13 76 17V38z" fill="#c9a24e" opacity=".8"/><path d="M20 76V50C20 42 26 36 34 36H78C86 36 92 42 92 50V76z" fill="#a9b596"/><path d="M36 36V17C28 13 34 5 42 7H70C78 5 84 13 76 17V36M20 76V50C20 42 26 36 34 36H78C86 36 92 42 92 50V76zM28 76V81M84 76V81M92 50H99M99 46V54M34 66H60" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="62" r="6" fill="#c9a24e" stroke="#4c5636" stroke-width="2.5"/></svg>
+            <h3 data-en="Toaster">Brödrost</h3>
+            <p data-en="For perfectly toasted sandwiches. [Smeg, colour]">För perfekt rostade mackor. [Smeg, färg]</p>
+            <p class="wish-status" role="status"></p>
+            <button type="button" class="wish-button" hidden></button>
+          </div></div>
+        </li>
+        <li class="wish" data-wish="matberedare">
+          <div class="tag"><div class="tag-inner">
+            <svg aria-hidden="true" width="112" height="88" viewBox="0 0 112 88"><path d="M32 24H78L73 56H37z" fill="#ffffff"/><path d="M34.500 40C42 35 48 45 56 40C64 35 69 44 75.500 39L73 56H37z" fill="#c9a24e" opacity=".8"/><path d="M34 56H76L82 80H28z" fill="#a9b596"/><path d="M32 24H78L73 56H37zM28 24H82M46 24V11H64V24M43 11H67M34 56H76L82 80H28zM77 31H86C92 31 91 48 84 48H74.500M55 54V46M46 50C50 45 60 45 64 50" fill="none" stroke="#4c5636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="68" r="5.500" fill="#c9a24e" stroke="#4c5636" stroke-width="2.500"/></svg>
+            <h3 data-en="Food processor">Matberedare</h3>
+            <p data-en="For delicious bakes. [Smeg, colour]">För smarriga bakverk. [Smeg, färg]</p>
             <p class="wish-status" role="status"></p>
             <button type="button" class="wish-button" hidden></button>
           </div></div>
@@ -294,7 +348,8 @@
       </form>
 
       <h3 data-en="Questions?">Frågor?</h3>
-      <p data-en="Send us an email and we'll help you.">Mejla oss så hjälper vi dig.</p>
+      <p><a href="faq.html" data-en="See the most common questions and answers">Se de vanligaste frågorna och svaren</a></p>
+      <p data-en="Can't find the answer? Send us an email and we'll help you.">Hittar du inte svaret? Mejla oss så hjälper vi dig.</p>
       <p><a href="mailto:brudparet2028@gmail.com">brudparet2028@gmail.com</a></p>
     </section>
 
@@ -389,6 +444,6 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
